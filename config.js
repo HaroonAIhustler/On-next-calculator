@@ -1,0 +1,1 @@
+window.ONNEXT_GHL_WEBHOOK_URL = "";

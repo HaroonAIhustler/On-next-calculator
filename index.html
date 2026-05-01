@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111111" />
+    <title>On Next Interio Cost Calculator</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="On Next Interio">
+        <img src="./assets/onnext-logo.webp" alt="On Next Interio logo" />
+      </a>
+      <nav aria-label="Page sections">
+        <a href="#calculator">Calculator</a>
+        <a href="#trust">Why On Next</a>
+        <a href="#faq">FAQs</a>
+      </nav>
+      <a class="header-cta" href="#calculator">Estimate Now</a>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Interior cost clarity in under 2 minutes</p>
+          <h1>Plan your dream home interiors with a realistic budget before you start.</h1>
+          <p class="hero-desc">
+            Select your rooms, finishes, material grade and services. Get an indicative On Next Interio estimate that helps you compare choices without pressure or surprise add-ons.
+          </p>
+          <div class="hero-actions">
+            <a class="primary-btn" href="#calculator">Start Free Estimate</a>
+            <a class="ghost-btn" href="#trust">See trust markers</a>
+          </div>
+          <div class="proof-row" aria-label="Trust markers">
+            <span>4.9/5 rated</span>
+            <span>3D design led</span>
+            <span>30-day installation*</span>
+            <span>Warranty options</span>
+          </div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="room-card room-card-a">
+            <span>Kitchen</span>
+            <strong>Smart storage</strong>
+          </div>
+          <div class="room-card room-card-b">
+            <span>Bedroom</span>
+            <strong>Custom wardrobes</strong>
+          </div>
+          <div class="interior-scene">
+            <div class="wall-art"></div>
+            <div class="cabinet"></div>
+            <div class="sofa"></div>
+            <div class="plant"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="trust-band" id="trust">
+        <div>
+          <strong>Built for decisions, not guesswork</strong>
+          <span>Pricing model calibrated from line-item interior estimates, finish multipliers and MEP service assumptions.</span>
+        </div>
+        <div>
+          <strong>End-to-end execution</strong>
+          <span>Design, material planning, site work and installation handled as one coordinated journey.</span>
+        </div>
+        <div>
+          <strong>Premium without blind spending</strong>
+          <span>Compare laminate, membrane, acrylic, PU, veneer and material warranties before a site visit.</span>
+        </div>
+      </section>
+
+      <section class="calculator-shell" id="calculator">
+        <div class="section-heading">
+          <p class="eyebrow">Cost calculator</p>
+          <h2>Your home, your scope, your finish.</h2>
+          <p>Choose only what you want. The estimate updates from a cart-style selection and stays stored in this session until you submit.</p>
+        </div>
+
+        <div class="calculator-layout">
+          <form class="calculator" id="calculatorForm">
+            <section class="panel">
+              <div class="panel-title">
+                <span class="step">1</span>
+                <div>
+                  <h3>Home basics</h3>
+                  <p>Start with carpet area, property type and BHK.</p>
+                </div>
+              </div>
+              <div class="area-control">
+                <div>
+                  <label for="carpetArea">Carpet area</label>
+                  <output id="areaOutput">1100 sq ft</output>
+                </div>
+                <input id="carpetArea" type="range" min="500" max="5000" step="50" value="1100" />
+                <div class="range-labels"><span>500</span><span>5000 sq ft</span></div>
+              </div>
+              <div class="field-group">
+                <label>Property type</label>
+                <div class="choice-grid" id="propertyType"></div>
+              </div>
+              <div class="field-group">
+                <label>BHK</label>
+                <div class="choice-grid compact" id="bhkType"></div>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-title">
+                <span class="step">2</span>
+                <div>
+                  <h3>Build your interiors cart</h3>
+                  <p>Pick a room, then add the products you want inside it.</p>
+                </div>
+              </div>
+              <div class="room-tabs" id="roomTabs"></div>
+              <div class="room-toolbar">
+                <div>
+                  <strong id="activeRoomName">Foyer Area</strong>
+                  <span id="activeRoomHint">Select products for this area</span>
+                </div>
+                <button type="button" class="small-btn" id="toggleRoomItems">Add full room</button>
+              </div>
+              <div class="bathroom-count" id="bathroomCountWrap">
+                <label for="bathroomCount">Bathrooms to include</label>
+                <div class="counter">
+                  <button type="button" data-count="-1" aria-label="Reduce bathroom count">-</button>
+                  <output id="bathroomCount">2</output>
+                  <button type="button" data-count="1" aria-label="Increase bathroom count">+</button>
+                </div>
+              </div>
+              <div class="product-grid" id="productGrid"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-title">
+                <span class="step">3</span>
+                <div>
+                  <h3>Finish and material grade</h3>
+                  <p>See how finish choices change the budget before locking scope.</p>
+                </div>
+              </div>
+              <div class="field-group">
+                <label for="finishType">Finish type</label>
+                <select id="finishType"></select>
+              </div>
+              <div class="field-group">
+                <label>Material warranty grade</label>
+                <div class="choice-grid material-grid" id="materialType"></div>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-title">
+                <span class="step">4</span>
+                <div>
+                  <h3>MEP services</h3>
+                  <p>Painting, electrical and plumbing are kept separate so the interior estimate stays transparent.</p>
+                </div>
+              </div>
+              <div class="mep-grid">
+                <label class="check-card">
+                  <input type="checkbox" id="mepPainting" checked />
+                  <span>Painting</span>
+                </label>
+                <label class="check-card">
+                  <input type="checkbox" id="mepElectrical" checked />
+                  <span>Electrical</span>
+                </label>
+                <label class="check-card">
+                  <input type="checkbox" id="mepPlumbing" checked />
+                  <span>Plumbing</span>
+                </label>
+              </div>
+              <div class="field-group">
+                <label>Painting package</label>
+                <div class="choice-grid compact" id="paintingTier"></div>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-title">
+                <span class="step">5</span>
+                <div>
+                  <h3>Design direction</h3>
+                  <p>Optional style uplift, capped at 10% of selected interior scope.</p>
+                </div>
+              </div>
+              <div class="style-columns">
+                <div>
+                  <h4>Western</h4>
+                  <div class="style-list" id="westernStyles"></div>
+                </div>
+                <div>
+                  <h4>Indian</h4>
+                  <div class="style-list" id="indianStyles"></div>
+                </div>
+              </div>
+              <label class="combo-choice">
+                <input type="radio" name="designStyle" value="Combination of both worlds" />
+                <span>Combination of both worlds</span>
+              </label>
+            </section>
+
+            <div class="mobile-submit">
+              <button type="button" class="primary-btn full" id="calculateBtnMobile">Calculate My Estimate</button>
+            </div>
+          </form>
+
+          <aside class="estimate-card" aria-live="polite">
+            <div class="estimate-top">
+              <span>Live cart</span>
+              <strong id="selectedCount">0 items</strong>
+            </div>
+            <div class="estimate-amount" id="liveAmount">Select one area</div>
+            <p id="estimateHelper">Choose at least one main area/product to unlock your estimate.</p>
+            <div class="mini-breakdown" id="miniBreakdown"></div>
+            <button type="button" class="primary-btn full" id="calculateBtn">Calculate My Estimate</button>
+            <p class="privacy-note">Your details are asked only after the estimate is ready.</p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="social-proof">
+        <div class="section-heading">
+          <p class="eyebrow">Why homeowners trust the process</p>
+          <h2>Designed for clarity before commitment.</h2>
+        </div>
+        <div class="proof-cards">
+          <article>
+            <span class="quote-mark">“</span>
+            <p>They helped us choose where to spend and where to save. The kitchen and wardrobes came out exactly like the 3D plan.</p>
+            <strong>Apartment homeowner</strong>
+          </article>
+          <article>
+            <span class="quote-mark">“</span>
+            <p>The team was clear on finish options, warranty and timelines. That made the whole project easier for our family.</p>
+            <strong>Villa homeowner</strong>
+          </article>
+          <article>
+            <span class="quote-mark">“</span>
+            <p>We wanted premium interiors without a blank cheque. The scope-wise planning gave us confidence before execution.</p>
+            <strong>New home buyer</strong>
+          </article>
+        </div>
+      </section>
+
+      <section class="faq" id="faq">
+        <div class="section-heading">
+          <p class="eyebrow">Quick answers</p>
+          <h2>Before you book a consultation.</h2>
+        </div>
+        <details open>
+          <summary>Is this the final quotation?</summary>
+          <p>No. This is an indicative estimate based on selected scope, area, finish, material grade and MEP assumptions. A final quote needs site measurements and design detailing.</p>
+        </details>
+        <details>
+          <summary>Why do I need to select rooms first?</summary>
+          <p>Interior cost depends heavily on scope. A kitchen-only plan and full-home plan should never be priced from the same rough per-sq-ft number.</p>
+        </details>
+        <details>
+          <summary>Can I get both Indian and Western design influence?</summary>
+          <p>Yes. Select “Combination of both worlds” and the calculator applies a balanced design uplift for mixed styling and detailing.</p>
+        </details>
+      </section>
+    </main>
+
+    <div class="modal" id="loadingModal" aria-hidden="true" role="dialog" aria-label="Calculating estimate">
+      <div class="modal-card loader-card">
+        <div class="loader-ring"></div>
+        <h3>Preparing your estimate</h3>
+        <p id="loaderMessage">Collecting your room selections...</p>
+      </div>
+    </div>
+
+    <div class="modal" id="resultModal" aria-hidden="true" role="dialog" aria-label="Estimated cost result">
+      <div class="modal-card">
+        <button class="modal-close" type="button" data-close="resultModal" aria-label="Close">×</button>
+        <p class="eyebrow">Your indicative estimate</p>
+        <h3 id="resultRange">₹0 - ₹0</h3>
+        <p id="resultCopy">This range includes your selected interior scope and optional MEP services.</p>
+        <button type="button" class="primary-btn full" id="showLeadForm">See Cost Breakdown</button>
+      </div>
+    </div>
+
+    <div class="modal" id="leadModal" aria-hidden="true" role="dialog" aria-label="Lead form">
+      <div class="modal-card form-modal">
+        <button class="modal-close" type="button" data-close="leadModal" aria-label="Close">×</button>
+        <p class="eyebrow">Get your branded estimate PDF</p>
+        <h3>Where should we send the detailed cost breakdown?</h3>
+        <form id="leadForm" class="lead-form">
+          <div class="two-col">
+            <label>First Name<input name="firstName" required autocomplete="given-name" /></label>
+            <label>Last Name<input name="lastName" required autocomplete="family-name" /></label>
+          </div>
+          <div class="two-col">
+            <label>Phone<input name="phone" required inputmode="tel" pattern="[0-9+\\-\\s]{8,}" autocomplete="tel" /></label>
+            <label>Email<input name="email" required type="email" autocomplete="email" /></label>
+          </div>
+          <div class="two-col">
+            <label>City<input name="city" required autocomplete="address-level2" /></label>
+            <label>Possession stage
+              <select name="possession" required>
+                <option value="">Select stage</option>
+                <option>Already moved in</option>
+                <option>Possession in 0-3 months</option>
+                <option>Possession in 3-6 months</option>
+                <option>Possession after 6 months</option>
+                <option>Renovation planning</option>
+              </select>
+            </label>
+          </div>
+          <button class="primary-btn full" type="submit">Create PDF & Save Estimate</button>
+        </form>
+        <div class="download-box" id="downloadBox" hidden>
+          <strong>Your report is ready.</strong>
+          <a id="downloadPdf" class="primary-btn" download="onnext-interio-cost-estimate.pdf">Download PDF</a>
+          <div id="fullBreakdown" class="full-breakdown"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="exit-popup" id="exitPopup" hidden>
+      <button type="button" aria-label="Close exit offer" id="closeExit">×</button>
+      <strong>Wait, your budget clarity is almost ready.</strong>
+      <p>This takes less than 2 minutes. Select one room and we’ll show a realistic estimate range on this page.</p>
+      <a href="#calculator" class="primary-btn">Continue Estimate</a>
+    </div>
+
+    <script src="./config.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
